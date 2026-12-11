@@ -1,0 +1,28 @@
+{
+  "info": {
+    "name": "FuelRoute API",
+    "_postman_id": "fuelroute-assessment-collection",
+    "description": "Fuel Route Optimizer assessment API tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{"key": "baseUrl", "value": "http://127.0.0.1:8000"}],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/health/"}
+    },
+    {
+      "name": "Fuel Prices",
+      "request": {"method": "GET", "url": "{{baseUrl}}/api/fuel-prices/?state=OK"}
+    },
+    {
+      "name": "Optimize New York to Washington DC",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"start\": \"New York, NY\",\n  \"destination\": \"Washington, DC\",\n  \"max_range_miles\": 500,\n  \"mpg\": 10,\n  \"corridor_miles\": 15\n}"},
+        "url": "{{baseUrl}}/api/optimize/"
+      }
+    }
+  ]
+}
